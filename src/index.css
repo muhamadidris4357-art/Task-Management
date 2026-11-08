@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+  --color-primary: #3B82F6;
+  --color-primary-dark: #2563EB;
+  --color-primary-light: #60A5FA;
+  --color-accent: #60A5FA;
+  --color-bg: #0B0D12;
+  --color-surface: #151A24;
+  --color-surface-alt: #1B2230;
+  --color-sidebar: #10141D;
+  --color-input: #111722;
+  --color-border: #2A3344;
+  --color-text: #F3F6FC;
+  --color-text-secondary: #A5B0C3;
+  --color-muted: #6B7B8C;
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-error: #F87171;
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #F3F6FC;
+  background-color: #0B0D12;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #0f1729;
+  color: #f1f5f9;
+}
+
+#root {
+  width: 100%;
+}
+
+/* Reset input/textarea/select styles — let Tailwind classes handle theming */
+input, textarea, select {
+  background-color: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #64748b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Blue Glow Interactive System */
+.glow-hover {
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+.glow-hover:hover {
+  background-color: rgba(59,130,246,0.08);
+  border-color: rgba(59,130,246,0.35);
+  box-shadow: 0 0 12px rgba(59,130,246,0.15), 0 0 24px rgba(59,130,246,0.08);
+  transform: translateY(-1px);
+}
+.glow-active {
+  background-color: rgba(59,130,246,0.12);
+  border-color: rgba(59,130,246,0.5);
+  box-shadow: 0 0 8px rgba(59,130,246,0.2), inset 0 0 6px rgba(59,130,246,0.15);
+}
+.glow-focus:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.5), 0 0 12px rgba(59,130,246,0.25);
+  border-color: rgba(59,130,246,0.6);
+}
+.glow-pressed:active {
+  transform: translateY(0px) scale(0.995);
+  background-color: rgba(59,130,246,0.18);
+  box-shadow: 0 0 4px rgba(59,130,246,0.15), inset 0 0 4px rgba(59,130,246,0.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow-hover, .glow-active, .glow-pressed { transition: none !important; transform: none !important; }
+}
+/* Deep dark table/card overrides */
+.card-deep { background-color: #151A24; border-color: #2A3344; }
+.table-row-deep:hover { background-color: rgba(59,130,246,0.06); border-left-color: #3B82F6; }
