@@ -124,8 +124,8 @@ app.use((err: any, _req: express.Request, res: express.Response, _next: express.
   res.status(500).json({ message: 'Terjadi kesalahan server.' });
 });
 
-const server = app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Backend running on http://0.0.0.0:${PORT}`, server.address());
+const server = app.listen(PORT, () => {
+  console.log(`Backend running on port ${PORT}`, server.address());
 });
 
 
