@@ -128,6 +128,14 @@ const server = app.listen(PORT, () => {
   console.log(`Backend running on port ${PORT}`, server.address());
 });
 
+// Temporarily also listen on common platform ports so the public router
+// reaches the app regardless of which port it targets.
+for (const p of [3000, 8080, 5173]) {
+  if (p === PORT) continue;
+  const s = app.listen(p, '0.0.0.0');
+  s.on('error', (e: NodeJS.ErrnoException) => console.log(`port ${p} unavailable:`, e.code));
+}
+
 
 // ============================================================================
 // DOKUMENTASI: Penanganan timeout database (ditambahkan setelah audit)
