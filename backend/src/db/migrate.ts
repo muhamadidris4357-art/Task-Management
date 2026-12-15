@@ -3,6 +3,8 @@ dotenv.config();
 import { pool } from './pool';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
 
 const schema = `
 CREATE TABLE IF NOT EXISTS companies (
@@ -58,6 +60,12 @@ CREATE INDEX IF NOT EXISTS idx_audit_company ON audit_logs(company_id);
 `;
 
 async function main() {
+  const hasUsers = await pool.query(`SELECT to_regclass('users') AS t`);
+  if (!hasUsers.rows[0].t) {
+    const sql = fs.readFileSync(path.join(process.cwd(), 'src/db/schema.sql'), 'utf8');
+    await pool.query(sql);
+    console.log('Fresh schema created from schema.sql.');
+  }
   await pool.query(schema);
   console.log('New tables created/verified.');
 
