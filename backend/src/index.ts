@@ -16,7 +16,7 @@ import { authenticate } from './middleware/auth';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 4000;
+const PORT = Number(process.env.PORT) || 4000;
 
 // Ensure upload directory exists
 const uploadsDir = path.join(process.cwd(), 'uploads');
