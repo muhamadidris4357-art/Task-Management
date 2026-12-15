@@ -16,6 +16,7 @@ import { authenticate } from './middleware/auth';
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 4000;
 
 // Ensure upload directory exists
