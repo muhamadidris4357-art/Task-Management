@@ -66,6 +66,7 @@ async function main() {
     await pool.query(sql);
     console.log('Fresh schema created from schema.sql.');
   }
+  await pool.query('SET search_path TO public');
   await pool.query(schema);
   console.log('New tables created/verified.');
 
@@ -243,7 +244,7 @@ async function main() {
         const adminHash = await bcrypt.hash('admin123', 12);
         await pool.query(
           'INSERT INTO users (name, username, email, password_hash, role, company_id) VALUES ($1, $2, $3, $4, $5, $6)',
-          ['Admin Demo', 'admin', 'admin@demo.com', adminHash, 'COMPANY_ADMIN', companyId]
+          ['Admin Demo', 'admin_demo', 'admin@demo.com', adminHash, 'COMPANY_ADMIN', companyId]
         );
       }
       console.log(`Created demo company (code: ${code}) with admin.`);

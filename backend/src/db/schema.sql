@@ -2,7 +2,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict JLCBtAcMYeHggSfklCrK7hV6Jan4Lp3DdKEcbK1MEa2K1D2ucqdubObbSCNfANE
 
 -- Dumped from database version 18.6 (Debian 18.6-3)
 -- Dumped by pg_dump version 18.6 (Debian 18.6-3)
@@ -420,5 +419,4 @@ ALTER TABLE ONLY public.users
 -- PostgreSQL database dump complete
 --
 
-\unrestrict JLCBtAcMYeHggSfklCrK7hV6Jan4Lp3DdKEcbK1MEa2K1D2ucqdubObbSCNfANE
 
