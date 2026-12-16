@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://task-management-production-d46c632d.up.railway.app/api/:path*"
+    }
+  ]
+}
